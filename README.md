@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # 📬 Smart Support & Lead Triage Hub
 
 An AI-powered customer-inquiry platform. Customers submit a message through a public form; the Flask backend sends it to **Google Gemini Flash**, validates the strict JSON answer (category, urgency, summary, suggested reply), stores everything in a database, and admins manage it from a dashboard and inbox. If the AI fails for any reason, the inquiry is still saved with a safe fallback and flagged **Needs Manual Review**.
@@ -93,3 +94,7 @@ Then update `CORS_ORIGINS` on Render with the final Vercel URL and redeploy.
 
 ## Future enhancements
 Admin login, email/WhatsApp notifications, multi-language replies, analytics export, rate limiting, webhooks.
+=======
+# smart-support-lead-triage-hub
+Smart Support and Lead Triage Hub using AI
+>>>>>>> e7c88d396dae80f62aaa11dc9966d90191c5c518
