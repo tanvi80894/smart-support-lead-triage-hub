@@ -1,0 +1,27 @@
+import { createContext, useCallback, useContext, useState } from 'react'
+
+const ToastCtx = createContext(() => {})
+export const useToast = () => useContext(ToastCtx)
+
+export function ToastProvider({ children }) {
+  const [items, setItems] = useState([])
+  const push = useCallback((message, type = 'info') => {
+    const id = Math.random().toString(36).slice(2)
+    setItems((l) => [...l, { id, message, type }])
+    setTimeout(() => setItems((l) => l.filter((t) => t.id !== id)), 4500)
+  }, [])
+  const icon = { success: '✓', error: '!', warning: '⚠', info: 'i' }
+  return (
+    <ToastCtx.Provider value={push}>
+      {children}
+      <div className="toasts" role="status" aria-live="polite">
+        {items.map((t) => (
+          <div key={t.id} className={`toast ${t.type}`}>
+            <span className="toast-icon">{icon[t.type]}</span>
+            {t.message}
+          </div>
+        ))}
+      </div>
+    </ToastCtx.Provider>
+  )
+}
